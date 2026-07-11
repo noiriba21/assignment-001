@@ -1,0 +1,320 @@
+/* ================= GLOBAL RESET & VARIABLES ================= */
+/* Resetting default margins and paddings so it looks exactly as I want */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Storing commonly used colors in variables so I can reuse them easily */
+:root {
+    --primary-blue: #2563EB;
+    --primary-hover: #1D4ED8;
+    --dark-bg: #0F172A;
+    --dark-text: #1E293B;
+    --light-gray: #F8FAFC;
+    --border-gray: #E2E8F0;
+    --text-muted: #64748B;
+}
+
+body {
+    background-color: #FFFFFF;
+    color: var(--dark-text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ================= TYPOGRAPHY & BUTTONS ================= */
+/* Styling common titles and buttons used across multiple sections */
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+}
+
+/* Base button style */
+.btn {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: #FFFFFF;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-large {
+    background-color: var(--primary-blue);
+    color: #FFFFFF;
+    padding: 14px 36px;
+    font-size: 1.1rem;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--primary-blue);
+    border: 1px solid var(--border-gray);
+    width: 100%;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* ================= NAVBAR ================= */
+/* Flexbox to push logo left, menu center, button right */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    background-color: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .logo img {
+    height: 35px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--dark-text);
+}
+
+/* ================= BANNER (HERO) ================= */
+.hero {
+    position: relative;
+    height: 80vh;
+    min-height: 500px;
+    background-image: url('./banner.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Adding a black transparent layer over the image */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2; /* Putting text above the overlay */
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    color: #FFFFFF;
+    font-size: 4.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+}
+
+/* Styling the italic word "Connect" */
+.hero-content h1 em {
+    font-style: italic;
+    font-weight: 400;
+}
+
+.hero-content p {
+    color: #E2E8F0;
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+}
+
+/* ================= SPEAKERS ================= */
+.speakers {
+    padding: 6rem 5%;
+}
+
+/* Using CSS Grid to make a 2x2 layout easily */
+.speaker-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 3rem auto 0;
+}
+
+.speaker-card {
+    border: 1px solid var(--border-gray);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.speaker-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.speaker-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    object-position: top;
+}
+
+.speaker-info {
+    padding: 1.5rem;
+}
+
+.blue-label {
+    color: var(--primary-blue);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* ================= PRICING ================= */
+.pricing {
+    padding: 6rem 5%;
+    background-color: var(--light-gray);
+}
+
+/* Flexbox to arrange the 3 pricing cards side by side */
+.pricing-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.price-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-gray);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    flex: 1; /* Making all cards equal width */
+}
+
+.plan-price {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--dark-text);
+}
+
+.feature-list {
+    list-style: none;
+    margin-bottom: 2.5rem;
+}
+
+/* Highlighted Pro Plan - modifying background and size */
+.featured-card {
+    background-color: var(--dark-bg);
+    color: #FFFFFF;
+    transform: scale(1.05); /* Making this card pop out a bit more */
+    border: none;
+}
+
+.featured-card .plan-price,
+.featured-card .feature-list li {
+    color: #FFFFFF;
+}
+
+/* ================= AI CHALLENGE: SPONSORS ================= */
+.sponsors {
+    padding: 5rem 5%;
+    text-align: center;
+}
+
+.sponsors-container {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.sponsor-logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #CBD5E1; 
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    padding: 4rem 5% 2rem;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+}
+
+.footer-logo img {
+    height: 35px;
+}
+
+.social-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.social-links a {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+
+.footer-divider {
+    border: 0;
+    height: 1px;
+    background-color: var(--border-gray);
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+}
+
+.footer-bottom {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
